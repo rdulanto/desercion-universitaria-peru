@@ -127,7 +127,29 @@ def signed_gap(y: np.ndarray, flag: np.ndarray, grupos: np.ndarray) -> pd.DataFr
     return t
 
 
-def modelos():
+class ReglasSimples:
+    """Puntaje de reglas que una oficina de bienestar podría aplicar sin modelo: 1 punto por cada factor de
+    riesgo conocido (universidad privada, primer año, quintiles 1-2, hombre). No aprende nada de los datos."""
+
+    def __init__(self, columnas: list[str]):
+        self.columnas = list(columnas)
+
+    def fit(self, x, y):
+        return self
+
+    def predict_proba(self, x):
+        x = pd.DataFrame(np.asarray(x, float), columns=self.columnas)
+        def col(c):
+            return x[c] if c in x else pd.Series(0.0, index=x.index)
+        primer_anio = 1 - x[[c for c in x if c.startswith("anio_estudio_")]].sum(axis=1)
+        quintil_bajo = 1 - x[[c for c in x if c.startswith("quintil_") and c[-1] in "345"]].sum(axis=1)
+        s = (1 - col("gestion_Pública")) + primer_anio + quintil_bajo + (1 - col("sexo_Mujer"))
+        s = s.to_numpy() + np.random.default_rng(0).random(len(s)) * 1e-6  # desempate reproducible
+        p = s / 5
+        return np.column_stack([1 - p, p])
+
+
+def modelos(columnas: list[str] | None = None):
     from sklearn.ensemble import HistGradientBoostingClassifier
     from sklearn.linear_model import LogisticRegression
     from sklearn.pipeline import make_pipeline
@@ -136,21 +158,23 @@ def modelos():
         "logistica": make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000)),
         "boosting": HistGradientBoostingClassifier(max_depth=3, learning_rate=0.05, max_iter=200,
                                                    l2_regularization=1.0, random_state=0),
+        **({"reglas": ReglasSimples(columnas)} if columnas is not None else {}),
     }
 
 
 def validacion_temporal(d: pd.DataFrame, anios_prueba=(2023, 2024, 2025), tasas=(0.1, 0.2, 0.3),
-                        y: str = "interrumpe", bloques: dict[str, list[str]] = BLOQUES) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Entrena con 2021..(t-1) sin 2020 y prueba en t. Devuelve métricas y brechas con signo."""
+                        y: str = "interrumpe", bloques: dict[str, list[str]] = BLOQUES, desde: int = 2021,
+                        reglas: bool = True) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Entrena con desde..(t-1) (por defecto sin 2020) y prueba en t. Devuelve métricas y brechas con signo."""
     from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
     blq = {**bloques, "institucional": ["gestion"]}
     x_all, _ = disenio(d, blq)
     met, gaps = [], []
     for t in anios_prueba:
-        tr = d["AÑO"].between(2021, t - 1).to_numpy()
+        tr = d["AÑO"].between(desde, t - 1).to_numpy()
         te = (d["AÑO"] == t).to_numpy()
         ytr, yte = d.loc[tr, y].to_numpy(), d.loc[te, y].to_numpy()
-        for nombre, m in modelos().items():
+        for nombre, m in modelos(list(x_all.columns) if reglas else None).items():
             m.fit(x_all[tr], ytr)
             p = m.predict_proba(x_all[te])[:, 1]
             fila = {"anio_prueba": t, "modelo": nombre, "n": int(te.sum()), "casos": int(yte.sum()),

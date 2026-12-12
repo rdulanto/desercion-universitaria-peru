@@ -43,6 +43,7 @@ En el Perú, los estudios de deserción universitaria usan datos de **una sola u
 2. Excluir el primer año de estudios.
 3. Incluir 2020 en el modelo.
 4. Sin el factor de expansión.
+5. Sin la variable "trabaja" (se mide después del abandono).
 
 ## Límites que el artículo declarará
 
@@ -68,7 +69,13 @@ Es un diseño transversal, así que las relaciones son asociaciones y no efectos
 - `src/download.py`: ahora descarga también el módulo 500 y la lengua materna.
 - `src/articulo.py`: descomposición de Fairlie (RQ2) y validación temporal con top-k y brechas con signo (RQ3).
 - `tests/test_articulo.py`: pruebas con datos sintéticos (la descomposición atribuye la brecha al bloque correcto).
-- Pendiente: correr con los datos reales. El entorno actual no puede descargar del INEI.
+- `src/sensibilidad.py`: intervalos por bootstrap de conglomerados (Fairlie) y del año de prueba (alerta), seis escenarios de sensibilidad y atribución por bloque (SHAP lineal exacto).
+- `src/figuras.py`: figuras 1–4 (`docs/articulo/figuras/`) y tablas (`docs/articulo/resultados.md`).
+- Corrido con los datos reales el 12/12/2026; resumen en `hallazgos.md`.
+
+Orden: `python src/download.py && python src/analysis.py && python src/articulo.py && cd src && python sensibilidad.py && cd .. && python src/figuras.py`.
+
+Notas de datos: los códigos de lengua materna (P300A) se verificaron en los diccionarios del INEI 2019 y 2025 (1 quechua, 2 aimara, 3 otra nativa; 10–15 lenguas amazónicas desde 2020). `OCU500 = 1` es "ocupado". El modelo de reglas suma un punto por universidad privada, primer año, quintil 1–2 y hombre.
 
 ## Uso de IA
 

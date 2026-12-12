@@ -41,3 +41,13 @@ def test_brecha_con_signo_se_orienta_por_tasa_base():
     t = signed_gap(y, f, g)
     assert t.loc[0, "grupo"] == "a" and t.loc[0, "brecha_fnr"] == 0
     assert t.loc[1, "brecha_fnr"] == 0.5
+
+
+def test_reglas_simples_suman_factores_de_riesgo():
+    from articulo import ReglasSimples
+    cols = ["gestion_Pública", "sexo_Mujer", "anio_estudio_2", "quintil_2", "quintil_5"]
+    x = pd.DataFrame([[0, 0, 0, 1, 0],   # privada, hombre, primer año, quintil 2: 4 puntos
+                      [1, 1, 1, 0, 1]],  # pública, mujer, segundo año, quintil 5: 0 puntos
+                     columns=cols)
+    p = ReglasSimples(cols).fit(x, None).predict_proba(x)[:, 1]
+    assert p[0] > 0.79 and p[1] < 0.01
