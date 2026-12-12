@@ -26,7 +26,7 @@ La tasa anual bajó de 5.7% en 2019 a 4.1% en 2025 (intervalo de 90%: 3.1%–5.1
 
 ## Decisiones que necesita Ricardo
 
-1. **Cifra principal de RQ3:** proponemos reportar como principal el modelo **sin "trabaja"** (alerta realmente anticipada) y el modelo con "trabaja" como cota superior.
+1. **Cifra principal de RQ3 (decidido por Ricardo el 12/12/2026):** se reporta como principal el modelo **sin "trabaja"** (alerta realmente anticipada), y el modelo con "trabaja" como cota superior.
 2. La tasa base en las métricas de la alerta es sin ponderar (el modelo no usa el factor de expansión); las tasas de RQ1 y RQ2 sí están ponderadas. Se aclarará en Métodos.
 
 ## Siguiente etapa
