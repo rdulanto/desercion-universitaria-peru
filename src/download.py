@@ -21,9 +21,13 @@ CODIGOS = {2019: 687, 2020: 737, 2021: 759, 2022: 784, 2023: 906, 2024: 966, 202
 
 COLS_300 = ["AÑO", "MES", "CONGLOME", "VIVIENDA", "HOGAR", "CODPERSO", "UBIGEO", "DOMINIO", "ESTRATO",
             "P301A", "P303", "P304A", "P304B", "P304D", "P305", "P306", "P307", "P308A", "P313",
-            "P207", "P208A", "FACTOR07"]
+            "P207", "P208A", "P300A", "FACTOR07"]
 COLS_SUM = ["CONGLOME", "VIVIENDA", "HOGAR", "MIEPERHO", "GASHOG2D", "POBREZA", "FACTOR07"]
 LLAVE_HOGAR = ["CONGLOME", "VIVIENDA", "HOGAR"]
+LLAVE_PERSONA = LLAVE_HOGAR + ["CODPERSO"]
+COLS_500 = LLAVE_PERSONA + ["OCU500"]  # condición de actividad: 1 = ocupado
+# Lenguas originarias en P300A (1 quechua, 2 aimara, 3 otra nativa; 10-15 lenguas amazónicas). Verificar en el diccionario de cada año.
+LENGUAS_ORIGINARIAS = {1, 2, 3, 10, 11, 12, 13, 14, 15}
 
 
 def _zip(codigo: int, modulo: str, intentos: int = 4) -> zipfile.ZipFile:
@@ -78,6 +82,8 @@ def anio(a: int) -> pd.DataFrame:
     orden["quintil"] = np.minimum(5, (peso / peso.iloc[-1] * 5).apply(np.ceil)).astype(int)
     suma = suma.merge(orden[LLAVE_HOGAR + ["quintil"]], on=LLAVE_HOGAR)
     df = edu.merge(suma[LLAVE_HOGAR + ["gasto_pc", "quintil", "POBREZA"]], on=LLAVE_HOGAR, how="left")
+    emp = _num(_leer(_zip(codigo, "05"), "-500.csv", COLS_500))
+    df = df.merge(emp, on=LLAVE_PERSONA, how="left")
     df["AÑO"] = a
     return df
 
@@ -92,6 +98,9 @@ def construir(anios=CODIGOS) -> pd.DataFrame:
     base["sexo"] = base["P207"].map({1: "Hombre", 2: "Mujer"})
     base["gestion"] = base["P304D"].map({1: "Pública", 2: "Privada"})
     base["departamento"] = base["UBIGEO"].str.zfill(6).str[:2]
+    # El módulo 500 cubre a personas de 14 años a más; sin registro se toma como "no trabaja".
+    base["trabaja"] = base["OCU500"].eq(1).astype(int)
+    base["lengua_indigena"] = base["P300A"].isin(LENGUAS_ORIGINARIAS).astype(int)
     return base
 
 

@@ -55,11 +55,20 @@ Es un diseño transversal, así que las relaciones son asociaciones y no efectos
 3. Casos capturados según la capacidad de la alerta (10/20/30%), por modelo y año de prueba (RQ3).
 4. Brechas con signo de falsos negativos por grupo, y la atribución SHAP por bloque (mecanismo).
 
-## Decisiones que necesita Ricardo
+## Decisiones de Ricardo (11/12/2026)
 
-- [ ] Aprobar las tres preguntas de investigación.
-- [ ] Aprobar que se agreguen las variables del módulo 500 (trabajo), aunque implica descargar más datos del INEI.
-- [ ] Autoría: solo o con coautor (por ejemplo, alguien de estadística o educación de la UPC).
+- [x] Aprueba las tres preguntas de investigación.
+- [x] Se agrega si el estudiante trabaja (módulo 500, `OCU500`) y la lengua materna (`P300A`).
+- [x] Autor único: Ricardo Dulanto.
+
+**Cuidado con "trabaja":** la ENAHO lo mide en la semana de la entrevista, es decir, después de que el estudiante dejó o no la universidad. Puede ser consecuencia del abandono y no causa. Por eso entra en RQ2 como bloque separado y se reporta la descomposición con y sin él; en RQ3 se prueba el modelo sin esa variable como sensibilidad.
+
+## Código
+
+- `src/download.py`: ahora descarga también el módulo 500 y la lengua materna.
+- `src/articulo.py`: descomposición de Fairlie (RQ2) y validación temporal con top-k y brechas con signo (RQ3).
+- `tests/test_articulo.py`: pruebas con datos sintéticos (la descomposición atribuye la brecha al bloque correcto).
+- Pendiente: correr con los datos reales. El entorno actual no puede descargar del INEI.
 
 ## Uso de IA
 
