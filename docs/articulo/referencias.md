@@ -15,6 +15,15 @@ Cada referencia fue comprobada por DOI en OpenAlex (o en arXiv) el 12/12/2026. N
 - Sánchez Bardales, E., Carrasco Rituay, A. M., Reina Marín, Y., Cruz Caro, O., Torres Fernández, M., & Chávez Santos, R. (2025). Determinants of academic desertion: A case study in a Peruvian university. *Power and Education*, 18(2), 169–181. https://doi.org/10.1177/17577438241312617
 - Escalante López, J. I., Medina Valderrama, C. J., & Vásquez Muñoz, A. (2023). La deserción universitaria: un problema no resuelto en el Perú. *Hacedor - AIAPÆC*, 7(1), 60–72. https://doi.org/10.26495/rch.v7i1.2421
 
+## América Latina (agregadas el 16/12/2026, verificadas por DOI en OpenAlex)
+
+- von Hippel, P. T., & Hofflinger, Á. (2021). The data revolution comes to higher education: Identifying students at risk of dropout in Chile. *Journal of Higher Education Policy and Management*, 43(1), 2–23. https://doi.org/10.1080/1360080X.2020.1739800
+- Barbosa Camargo, M. I., García Sánchez, A., & Ridao Carlini, M. L. (2021). Inequality and dropout in higher education in Colombia: A multilevel analysis of regional differences, institutions, and field of study. *Mathematics*, 9(24), 3280. https://doi.org/10.3390/math9243280
+- Valenzuela, J. P., & Kuzmanic, D. (2023). Dropouts and transfers: Socioeconomic segregation in entrance to and exit from the Chilean higher education. *Higher Education Research & Development*, 42(8), 2048–2065. https://doi.org/10.1080/07294360.2023.2209510
+- Sánchez-Hernández, G., Barboza-Palomino, M., & Castilla Cabello, H. (2017). Análisis de la deserción y los factores asociados a la permanencia estudiantil en una universidad peruana. *Actualidades Pedagógicas*, (69), 169–191. https://doi.org/10.19052/ap.4075
+
+Nota: OpenAlex da 2020 para von Hippel y Hofflinger (publicación en línea); el volumen 43(1) es de 2021. Ricardo confirma el año en la página de la revista.
+
 ## Predicción de deserción con ML
 
 - Kemper, L., Vorhoff, G., & Wigger, B. U. (2020). Predicting student dropout: A machine learning approach. *European Journal of Higher Education*, 10(1), 28–47. https://doi.org/10.1080/21568235.2020.1718520
