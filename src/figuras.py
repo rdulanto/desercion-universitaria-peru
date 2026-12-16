@@ -83,7 +83,9 @@ def fig2():
 
 
 def fig3():
-    v = pd.read_csv(ART / "validacion_temporal.csv")
+    todo = pd.read_csv(ART / "sensibilidad_alerta.csv")
+    v = todo[todo["escenario"] == "sin_trabaja"]  # cifra principal (decisión de Ricardo, 12/12/2026)
+    cota = todo[(todo["escenario"] == "principal") & (todo["modelo"] == "logistica")]
     anios = sorted(v["anio_prueba"].unique())
     fig, axs = plt.subplots(1, len(anios), figsize=(7.5, 2.9), sharey=True)
     for ax, t in zip(axs, anios):
@@ -92,6 +94,9 @@ def fig3():
             r = d[d["modelo"] == m].iloc[0]
             ys = [r.captura_top10 * 100, r.captura_top20 * 100, r.captura_top30 * 100]
             ax.plot([10, 20, 30], ys, color=c, lw=2, marker="o", ms=5, label=et)
+        c = cota[cota["anio_prueba"] == t].iloc[0]
+        ax.plot([10, 20, 30], [c.captura_top10 * 100, c.captura_top20 * 100, c.captura_top30 * 100], color=GRIS,
+                lw=1.2, ls="--", label="Logistic + 'works' (upper bound)")
         ax.plot([10, 30], [10, 30], color=GRIS, lw=1, ls=":", label="Random targeting")
         ax.set_title(f"Test year {t}", fontsize=9, color=TEXTO)
         ax.set_xticks([10, 20, 30], ["10%", "20%", "30%"])
@@ -99,13 +104,13 @@ def fig3():
     axs[0].set_ylabel("Dropouts captured (%)")
     axs[0].set_ylim(0, 80)
     h, l = axs[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", ncol=4, fontsize=7.5, bbox_to_anchor=(0.5, -0.15))
+    fig.legend(h, l, loc="lower center", ncol=3, fontsize=7.5, bbox_to_anchor=(0.5, -0.15))
     _guardar(fig, "fig3_captura")
 
 
 def fig4():
-    g = pd.read_csv(ART / "brechas_con_signo.csv")
-    g = g[g["modelo"] == "logistica"].groupby(["variable", "grupo"], as_index=False)[["tasa_base", "fnr"]].mean()
+    g = pd.read_csv(ART / "sensibilidad_brechas.csv")
+    g = g[(g["modelo"] == "logistica") & (g["escenario"] == "sin_trabaja")].groupby(["variable", "grupo"], as_index=False)[["tasa_base", "fnr"]].mean()
     a = pd.read_csv(ART / "atribucion_bloques.csv")
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8, 3.6), gridspec_kw={"width_ratios": [1.2, 1]})
     filas = []
@@ -121,7 +126,7 @@ def fig4():
     ax1.set_xlim(0, 100)
     for yi, f in zip(y, filas):
         ax1.annotate(f"{f[1]:.0f}", (f[1], yi), textcoords="offset points", xytext=(3, -3), fontsize=7, color=TEXTO)
-    ax1.set_title("a. Who the alert misses (logistic, mean 2023–25; unweighted base)", fontsize=9, loc="left", color=TEXTO)
+    ax1.set_title("a. Missed dropouts (no 'works', 2023–25)", fontsize=9, loc="left", color=TEXTO)
     p = a.pivot(index="bloque", columns="escenario", values="participacion").fillna(0)
     p = p.sort_values("principal")
     yy = range(len(p))

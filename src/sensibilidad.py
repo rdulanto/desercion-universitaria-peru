@@ -5,6 +5,7 @@ Escribe en data/resultados/articulo/:
   fairlie_ic.csv            descomposición principal con intervalos de 90% (bootstrap de conglomerados)
   sensibilidad_fairlie.csv  la descomposición en cada escenario
   sensibilidad_alerta.csv   la validación temporal en cada escenario
+  sensibilidad_brechas.csv  brechas con signo al 20% en cada escenario (el principal de RQ3 es sin_trabaja)
   alerta_ic.csv             PR-AUC y captura top 20% con intervalos (bootstrap del año de prueba)
   atribucion_bloques.csv    atribución por bloque (SHAP lineal exacto de la regresión logística)
 """
@@ -114,15 +115,17 @@ def escenarios(u: pd.DataFrame) -> dict[str, dict]:
 if __name__ == "__main__":
     u = pd.read_parquet(DATA / "universitarios.parquet").rename(columns={"P208A": "edad"})
     SALIDA.mkdir(parents=True, exist_ok=True)
-    sf, sa = [], []
+    sf, sa, sg = [], [], []
     for nombre, e in escenarios(u).items():
         f = fairlie(e["fairlie"], "gestion", "Privada", "Pública", e["bloques"])
         sf.append(f.assign(escenario=nombre, n=len(e["fairlie"]), casos=int(e["fairlie"]["interrumpe"].sum())))
-        met, _ = validacion_temporal(e["alerta"], bloques=e["bloques"], desde=e.get("desde", 2021))
+        met, gaps = validacion_temporal(e["alerta"], bloques=e["bloques"], desde=e.get("desde", 2021))
         sa.append(met.assign(escenario=nombre))
+        sg.append(gaps.assign(escenario=nombre))
         print(nombre, "listo", flush=True)
     pd.concat(sf).to_csv(SALIDA / "sensibilidad_fairlie.csv", index=False)
     pd.concat(sa).to_csv(SALIDA / "sensibilidad_alerta.csv", index=False)
+    pd.concat(sg).to_csv(SALIDA / "sensibilidad_brechas.csv", index=False)
     e = escenarios(u)
     pd.concat([fairlie_ic(e["principal"]["fairlie"]).assign(escenario="principal"),
                fairlie_ic(e["sin_trabaja"]["fairlie"], SIN_TRABAJO).assign(escenario="sin_trabaja")]
