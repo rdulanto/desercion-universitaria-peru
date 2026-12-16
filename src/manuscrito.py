@@ -57,6 +57,29 @@ def cifras() -> dict:
     return c
 
 
+def resumen(c: dict) -> str:
+    """Abstract para JCSR: como máximo 150 palabras (instrucciones para autores de SAGE)."""
+    ge, fp, sa = c["gestion"], c["fp"], c["sa"]
+    lg = sa[(sa["escenario"] == "sin_trabaja") & (sa["modelo"] == "logistica")]
+    gp = c["gaps"]
+    s = c["serie"]
+    a = (f"Evidence on university dropout in Peru comes almost entirely from single institutions. Using seven rounds of the "
+         f"nationally representative household survey (ENAHO, 2019–2025), we estimate annual interruption, "
+         f"decompose the private–public gap and test a survey-based early warning. Interruption was "
+         f"{p1(s.loc[2025, 'tasa'])}% in 2025. Private-university students interrupt more often than public ones "
+         f"({p1(ge.loc['Privada', 'tasa'])}% vs. {p1(ge.loc['Pública', 'tasa'])}%), yet a Fairlie decomposition "
+         f"attributes none of the gap to student composition: richer households should lower private dropout, and "
+         f"the unexplained part equals {p0(fp.loc['no_explicada', 'aporte_pct_brecha'])}% of the gap. Flagging "
+         f"20% of students, a model trained on earlier years captures {p0(lg['captura_top20'].min())}–"
+         f"{p0(lg['captura_top20'].max())}% of the next year's interruptions and misses "
+         f"{p0(gp.loc[('gestion', 'Pública'), 'fnr'])}% of those in public universities. National surveys can "
+         f"size support programmes, but timely targeting needs institutional data.")
+    n = len(a.split())
+    if n > 150:
+        raise ValueError(f"El abstract tiene {n} palabras; JCSR permite 150")
+    return f"## Abstract ({n} words)\n\n{a}\n\n**Keywords:** university dropout; private universities; Fairlie decomposition; early warning; algorithmic fairness; Peru\n"
+
+
 def texto(c: dict) -> str:
     s, ge, q, sx, rz, od = c["serie"], c["gestion"], c["quintil"], c["sexo"], c["razones"], c["or"]
     fp, fs, sf, sa, ai, gp = c["fp"], c["fs"], c["sf"], c["sa"], c["ai"], c["gaps"]
@@ -84,6 +107,10 @@ files; do not edit numbers by hand, re-run the script instead. Ricardo rewrites 
 Working title: *Who leaves university in Peru? Private–public dropout gaps and the limits of survey-based early
 warning, 2019–2025*
 
+Target journal: *Journal of College Student Retention: Research, Theory & Practice* (APA 7th, abstract up to
+150 words, usually 16–36 pages).
+
+{resumen(c)}
 ## 2. Data and methods
 
 ### 2.1 Data

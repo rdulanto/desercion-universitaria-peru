@@ -6,6 +6,15 @@ files; do not edit numbers by hand, re-run the script instead. Ricardo rewrites 
 Working title: *Who leaves university in Peru? Private–public dropout gaps and the limits of survey-based early
 warning, 2019–2025*
 
+Target journal: *Journal of College Student Retention: Research, Theory & Practice* (APA 7th, abstract up to
+150 words, usually 16–36 pages).
+
+## Abstract (117 words)
+
+Evidence on university dropout in Peru comes almost entirely from single institutions. Using seven rounds of the nationally representative household survey (ENAHO, 2019–2025), we estimate annual interruption, decompose the private–public gap and test a survey-based early warning. Interruption was 4.1% in 2025. Private-university students interrupt more often than public ones (4.9% vs. 2.1%), yet a Fairlie decomposition attributes none of the gap to student composition: richer households should lower private dropout, and the unexplained part equals 107% of the gap. Flagging 20% of students, a model trained on earlier years captures 43–48% of the next year's interruptions and misses 73% of those in public universities. National surveys can size support programmes, but timely targeting needs institutional data.
+
+**Keywords:** university dropout; private universities; Fairlie decomposition; early warning; algorithmic fairness; Peru
+
 ## 2. Data and methods
 
 ### 2.1 Data

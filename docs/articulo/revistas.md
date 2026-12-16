@@ -15,3 +15,13 @@ Reserva: Higher Education Quarterly (Wiley, híbrida, h 93) y Tertiary Education
 **Decisión (16/12/2026):** primera opción, Journal of College Student Retention (Q1, 5 puntos RENACYT, el tema central de la revista es la retención, gratis por la vía de suscripción). Si la rechazan, Education Policy Analysis Archives (Q2, 4 puntos, gratis). RENACYT toma el cuartil del año de publicación, así que se vuelve a revisar antes de enviar.
 
 Siguiente paso: revisar las instrucciones para autores de la revista (extensión, formato de referencias, resumen) y adaptar el manuscrito.
+
+## Instrucciones para autores de JCSR (SAGE, revisadas el 16/12/2026)
+
+- Abstract de 150 palabras como máximo.
+- Estilo APA 7.ª edición, también en las referencias.
+- Sin límite fijo de páginas; la mayoría tiene entre 16 y 36 páginas, del abstract a las referencias.
+- Envío por ScholarOne: https://mc.manuscriptcentral.com/jcsr (lo hace Ricardo).
+- Fuente: https://journals.sagepub.com/author-instructions/CSR
+
+Pendiente de adaptar: el manuscrito está escrito en plural ("we"); como Ricardo es autor único, al reescribir puede usar "this study" o "I".
