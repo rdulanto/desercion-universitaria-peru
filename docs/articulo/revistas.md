@@ -10,4 +10,8 @@ Datos de OpenAlex consultados el 16/12/2026. **El cuartil y la indexación en Sc
 
 Reserva: Higher Education Quarterly (Wiley, híbrida, h 93) y Tertiary Education and Management (Springer, híbrida, h 79). Education Sciences (MDPI) publica rápido pero cobra un APC obligatorio de 2,171 USD; no la recomendamos sin fondos.
 
-**Recomendación:** empezar por Education Policy Analysis Archives (gratis y con antecedente peruano) si SCImago la confirma en Q2; si no, Journal of College Student Retention.
+**Cuartiles confirmados por Ricardo en SCImago (16/12/2026), categoría Education:** Education Policy Analysis Archives, Q2 en 2024 y 2025 (Q3 en 2023). Journal of College Student Retention, Q1 en 2024 y 2025 (también Q1 en 2020 y 2022).
+
+**Decisión (16/12/2026):** primera opción, Journal of College Student Retention (Q1, 5 puntos RENACYT, el tema central de la revista es la retención, gratis por la vía de suscripción). Si la rechazan, Education Policy Analysis Archives (Q2, 4 puntos, gratis). RENACYT toma el cuartil del año de publicación, así que se vuelve a revisar antes de enviar.
+
+Siguiente paso: revisar las instrucciones para autores de la revista (extensión, formato de referencias, resumen) y adaptar el manuscrito.
