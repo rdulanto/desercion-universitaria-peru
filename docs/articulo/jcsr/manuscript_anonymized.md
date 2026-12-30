@@ -128,6 +128,10 @@ the base rates in this section are sample rates.
 (4) 2020 included in training; (5) without the expansion factor (affects only the rates and the
 decomposition).
 
+### 2.8 Use of AI tools
+
+The analysis code was written with the assistance of a generative AI tool (see the AI-use disclosure). I ran and checked all code, and every number in the text was taken from the result files in the replication package.
+
 ## 3. Results
 
 ### 3.1 RQ1: interruption fell after the pandemic but did not disappear
@@ -222,6 +226,10 @@ the pandemic. Private universities lose students at more than twice the public r
 not explained by who they enrol. A household survey supports only a coarse early warning that misses most
 students who leave public universities. Policies that focus on student characteristics alone are unlikely to
 close the private–public gap; [Ricardo: closing sentence on institutional data and accountability].
+
+## AI-use disclosure
+
+The author used Claude (Anthropic) to support the literature search, write and check the analysis code, draft a first version of some sections, and translate the author's Spanish text into English. The author defined the research questions and analytical decisions, interpreted the results, and rewrote the text. The author verified the output by re-running the code on the ENAHO microdata, checking every number against the result files, and confirming every reference by its DOI, and takes full responsibility for the accuracy, originality, and integrity of the work.
 
 ## References
 

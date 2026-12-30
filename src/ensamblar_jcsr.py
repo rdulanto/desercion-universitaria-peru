@@ -41,6 +41,15 @@ def palabras(texto: str) -> int:
     return len(re.findall(r"\b\w+\b", re.sub(r"[#*`|]", " ", texto)))
 
 
+# Sage AI policy (read 2026-12-30): disclosure on the title page AND in the main manuscript. Approved by Ricardo 2026-12-29.
+DECLARACION_IA = (
+    "The author used Claude (Anthropic) to support the literature search, write and check the analysis code, "
+    "draft a first version of some sections, and translate the author's Spanish text into English. "
+    "The author defined the research questions and analytical decisions, interpreted the results, and rewrote the text. "
+    "The author verified the output by re-running the code on the ENAHO microdata, checking every number against the result files, "
+    "and confirming every reference by its DOI, and takes full responsibility for the accuracy, originality, and integrity of the work."
+)
+
 def main() -> None:
     mr = (DOCS / "manuscript_methods_results.md").read_text(encoding="utf-8")
     idd = (DOCS / "manuscript_intro_discussion.md").read_text(encoding="utf-8")
@@ -57,6 +66,13 @@ def main() -> None:
     lista = "\n\n".join(referencias_apa(refs))
 
     SALIDA.mkdir(parents=True, exist_ok=True)
+    metodos_ia = (
+        "### 2.8 Use of AI tools\n\n"
+        "The analysis code was written with the assistance of a generative AI tool (see the AI-use disclosure). "
+        "I ran and checked all code, and every number in the text was taken from the result files in the replication package.\n\n"
+    )
+    cuerpo = cuerpo.replace("## 3. Results", metodos_ia + "## 3. Results", 1)
+    cuerpo += f"\n\n## AI-use disclosure\n\n{DECLARACION_IA}"
     manuscrito = (
         f"# {TITULO}\n\n"
         "*Anonymized manuscript for peer review: no author names, affiliations or acknowledgements. "
@@ -77,9 +93,7 @@ def main() -> None:
         "- **Declaration of conflicting interests:** [The author declares no potential conflicts of interest with respect to the research, authorship, and/or publication of this article.]\n"
         "- **Ethics:** ENAHO microdata are public and anonymized; no ethics approval was required. [Ricardo: confirm wording]\n"
         "- **Data availability:** ENAHO microdata are public at INEI. Code and result files: https://github.com/rdulanto/desercion-universitaria-peru\n"
-        "- **Use of generative AI (Sage policy: generative use must be disclosed):** [Ricardo: adapt and confirm. "
-        "Proposal: \"The author used Claude (Anthropic) to assist with the literature search, the analysis code and a first draft of the text. "
-        "The author verified every reference and number against the sources and result files, rewrote the text, and takes full responsibility for the content.\"]\n"
+        f"- **AI-use disclosure:** {DECLARACION_IA}\n"
     )
     (SALIDA / "title_page.md").write_text(portada, encoding="utf-8")
 
